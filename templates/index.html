@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>NetVision</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+	<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+	<nav>
+		<div class="nav-item active" onclick="showSection('dashboard', this)">Dashboard</div>
+		<div class="nav-item" onclick="showSection('devices', this)">Devices</div>
+		<div class="nav-item" onclick="showSection('security', this)">Security</div>
+	</nav>
+
+	<main>
+		<section id="dashboard" class="content-section">
+			<div class="glass-card">
+				<h1>NetVision</h1>
+				<p>Discover devices, run audits, and export results.</p>
+				<div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:16px;">
+					<input id="target-input" type="text" value="192.168.1.0/24" style="padding:10px 12px; min-width:240px;" aria-label="Target subnet">
+					<button onclick="startDiscovery()">Discover</button>
+					<button onclick="downloadReport('json')">Export JSON</button>
+					<button onclick="downloadReport('csv')">Export CSV</button>
+					<button onclick="downloadReport('html')">Export HTML</button>
+				</div>
+			</div>
+
+			<div class="stats-grid" style="margin-top:20px;">
+				<div class="glass-card"><div>Total Devices</div><div id="device-count" class="stat-val">0</div></div>
+				<div class="glass-card"><div>Open Ports</div><div id="open-port-count" class="stat-val">0</div></div>
+				<div class="glass-card"><canvas id="osChart" width="240" height="240"></canvas></div>
+			</div>
+		</section>
+
+		<section id="devices" class="content-section hidden" style="margin-top:20px;">
+			<div class="glass-card">
+				<h2>Discovered Devices</h2>
+				<table>
+					<thead>
+						<tr><th>IP</th><th>MAC</th><th>OS</th><th>Status</th><th>Action</th></tr>
+					</thead>
+					<tbody id="device-list"></tbody>
+				</table>
+			</div>
+		</section>
+
+		<section id="security" class="content-section hidden" style="margin-top:20px;">
+			<div id="security-assessment-view" class="glass-card"></div>
+		</section>
+	</main>
+
+	<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
