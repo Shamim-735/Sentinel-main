@@ -59,6 +59,16 @@ async function scanPorts(target) {
 
     const data = await response.json();
     window.globalData = data;
+
+    const totalOpenPorts = (data.results || []).reduce(
+        (sum, host) => sum + (host.open_ports ? host.open_ports.length : 0),
+        0
+    );
+    const openPortCount = document.getElementById('open-port-count');
+    if (openPortCount) {
+        openPortCount.textContent = String(totalOpenPorts);
+    }
+
     renderSecurityAssessment();
     showToast(`Audit completed for ${target}`, 'success');
 }
